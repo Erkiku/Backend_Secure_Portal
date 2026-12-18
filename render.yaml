@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: backend-secure-portal
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
