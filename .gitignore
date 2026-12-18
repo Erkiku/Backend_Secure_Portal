@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+build/
+
+# TypeScript incremental cache
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Runtime team workspace files
+.team-workspaces/
+
+# Local environment secrets (never commit!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vercel
