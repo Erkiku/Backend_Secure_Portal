@@ -8,12 +8,27 @@ function getAllowedOrigins(): string[] {
     .filter(Boolean);
 }
 
+function matchesOriginPattern(pattern: string, origin: string): boolean {
+  if (pattern === '*' || pattern === origin) return true;
+  if (pattern.includes('*.')) {
+    const [scheme, hostPattern] = pattern.split('://');
+    const [originScheme, originHost] = origin.split('://');
+    if (!scheme || !originScheme || scheme !== originScheme || !hostPattern || !originHost) {
+      return false;
+    }
+    const suffix = hostPattern.slice(1); // ".vercel.app"
+    return originHost.endsWith(suffix) && originHost.length > suffix.length;
+  }
+  return false;
+}
+
 export function resolveAllowedOrigin(requestOrigin: string | null): string | null {
   if (!requestOrigin) return null;
   const normalized = requestOrigin.trim().replace(/\/+$/, '');
   const allowed = getAllowedOrigins();
-  if (allowed.includes('*')) return normalized;
-  return allowed.includes(normalized) ? normalized : null;
+  return allowed.some((pattern) => matchesOriginPattern(pattern, normalized))
+    ? normalized
+    : null;
 }
 
 export function applyCorsHeaders(

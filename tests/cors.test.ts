@@ -14,9 +14,13 @@ describe('CORS Origin Resolution for Separate Frontend Deployment', () => {
   });
 
   it('allows configured frontend origin and rejects unknown origins', () => {
-    process.env.FRONTEND_ORIGINS = 'https://portal.vercel.app, http://localhost:3000/';
+    process.env.FRONTEND_ORIGINS =
+      'https://portal.vercel.app, https://*.vercel.app, http://localhost:3000/';
 
     expect(resolveAllowedOrigin('https://portal.vercel.app')).toBe('https://portal.vercel.app');
+    expect(resolveAllowedOrigin('https://preview-abc.vercel.app')).toBe(
+      'https://preview-abc.vercel.app'
+    );
     expect(resolveAllowedOrigin('http://localhost:3000')).toBe('http://localhost:3000');
     expect(resolveAllowedOrigin('https://evil.example.com')).toBeNull();
   });
